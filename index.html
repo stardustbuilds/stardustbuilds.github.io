@@ -8,7 +8,7 @@
 <meta property="og:title" content="Stardust | Web developer">
 <meta property="og:description" content="Selected work and contact.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Libre+Franklin:wght@400;600&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#fafaf8;color:#1a1a18;font:400 17px/1.6 'Libre Franklin',Arial,sans-serif;padding:0 24px}
@@ -21,6 +21,16 @@ h3{font-size:1.25rem;font-weight:600}
 .work p{color:#4a4a45;margin:6px 0 10px}
 .work span{font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
 a.work:hover h3,a.work:focus-visible h3{text-decoration:underline;text-underline-offset:4px}
+.work{position:relative}
+.work p{max-width:34rem}
+.flow{position:absolute;inset:0;pointer-events:none;color:#111}
+.flow div{position:absolute}
+.flow svg{width:100%;height:100%;fill:currentColor;overflow:visible}
+body{overflow-x:hidden}
+.shot{display:block;width:100%;height:auto;border:2px solid #111;margin-bottom:16px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s;border-left:2px solid #111}
+.steps li::before{content:"STEP " counter(s)}
+@media (max-width:620px){.steps{grid-template-columns:1fr 1fr}}
 .stars{position:absolute;right:-12px;top:36px;width:200px;fill:#1a1a18;pointer-events:none}
 .intro{max-width:30rem!important}
 @media (max-width:620px){.stars{width:130px;right:-6px;top:16px}main{padding-top:150px!important}}
@@ -31,10 +41,53 @@ li{padding:14px 0;border-bottom:1px solid #d9d9d3;color:#4a4a45}
 li strong{display:block;color:#1a1a18}
 .more{margin-top:20px;color:#4a4a45}
 .contact{margin-top:20px}
+body{background:#ebe8e0!important;color:#111!important;padding:0 16px!important;
+ background-image:linear-gradient(#0000000d 1px,transparent 1px),linear-gradient(90deg,#0000000d 1px,transparent 1px)!important;background-size:32px 32px!important}
+main{max-width:820px!important;padding:16px 0 48px!important}
+.ticker{background:#111;color:#ebe8e0;font:400 12px/32px 'Space Mono',monospace;letter-spacing:.2em;white-space:nowrap;overflow:hidden;text-transform:uppercase}
+.hero{position:relative;border:2px solid #111;background:#f6f4ee;padding:28px 24px 20px;min-height:360px;overflow:hidden}
+.meta{font:400 12px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.14em}
+h1{font-family:'Anton',Impact,sans-serif!important;font-weight:400!important;font-size:clamp(4.2rem,17vw,9rem)!important;text-transform:uppercase;line-height:1!important;margin:44px 0 16px;letter-spacing:.01em!important;position:relative}
+.intro{max-width:30rem!important;color:#111!important;position:relative}
+.stars{top:14px!important;right:14px!important;width:190px!important}
+h2{font-family:'Anton',Impact,sans-serif!important;font-weight:400!important;font-size:1.7rem!important;text-transform:uppercase;letter-spacing:.04em;background:#111;color:#ebe8e0;padding:8px 16px!important;margin-top:40px!important;border:0!important;display:flex;justify-content:space-between;align-items:center}
+h2::before{content:none!important}
+h2::after{content:"\2726";font-size:1.2rem}
+ul{display:grid;grid-template-columns:1fr 1fr;border-left:2px solid #111;counter-reset:s}
+li{counter-increment:s;border:0!important;border-right:2px solid #111!important;border-bottom:2px solid #111!important;background:#f6f4ee;padding:16px!important;color:#333!important}
+li::before{content:"S-0" counter(s);display:block;font:400 11px 'Space Mono',monospace;margin-bottom:8px}
+li strong{font-size:1.05rem;text-transform:uppercase}
+.works{counter-reset:w}
+.work{counter-increment:w;background:#f6f4ee;border:2px solid #111!important;border-top:0!important;padding:20px!important}
+h3{font-family:'Anton',Impact,sans-serif;font-weight:400!important;text-transform:uppercase;font-size:1.7rem!important;letter-spacing:.02em}
+.work span{font:700 13px 'Space Mono',monospace!important;color:inherit!important}
+a.work:hover{background:#111;color:#ebe8e0;padding-left:20px!important}
+a.work:hover h3{color:#ebe8e0!important;text-decoration:none!important}
+a.work:hover p{color:#ebe8e0}
+.more{font:400 13px 'Space Mono',monospace;margin-top:16px}
+.contact{border:2px solid #111;background:#f6f4ee;padding:20px;margin-top:0!important}
+.contact a{color:#111!important}
+@media (max-width:620px){ul{grid-template-columns:1fr}.hero{padding-top:150px}.stars{width:130px!important}h1{margin-top:12px}main{padding-top:16px!important}}
+@media (min-width:1000px){
+main{max-width:1180px!important}
+.hero{min-height:440px;padding:36px 40px 32px}
+h1{font-size:13rem!important}
+.intro{max-width:38rem!important;font-size:1.2rem}
+.stars{width:290px!important;top:24px!important;right:48px!important}
+ul{grid-template-columns:repeat(3,1fr)}
+.works{display:grid;grid-template-columns:repeat(6,1fr);border-left:2px solid #111}
+.work{grid-column:span 2;border-left:0!important}
+.work:nth-child(-n+2){grid-column:span 3}
+.work:nth-child(n+6){grid-column:span 3}
+}
 </style>
 </head>
 <body>
 <main>
+  <div class="ticker" aria-hidden="true">Stardust ✦ Web ✦ Bots ✦ Automation ✦ CAD ✦ Stardust ✦ Web ✦ Bots ✦ Automation ✦ CAD ✦ Stardust ✦ Web ✦ Bots ✦ Automation ✦ CAD ✦ Stardust ✦ Web ✦ Bots ✦ Automation ✦ CAD ✦ </div>
+  <header class="hero">
+  
+  <div class="meta">Portfolio / Archive 2026</div>
   <svg class="stars" viewBox="0 0 240 200" aria-hidden="true">
     <path d="M125 3C127.79 78.44 136.16 90.86 187 95C136.16 99.14 127.79 111.56 125 187C122.21 111.56 113.84 99.14 63 95C113.84 90.86 122.21 78.44 125 3Z"/>
     <path d="M125 61C126.53 88.88 131.12 93.47 159 95C131.12 96.53 126.53 101.12 125 129C123.47 101.12 118.88 96.53 91 95C118.88 93.47 123.47 88.88 125 61Z" transform="rotate(45 125 95)"/>
@@ -52,38 +105,104 @@ li strong{display:block;color:#1a1a18}
     <path d="M194 282C194.31 290.20 195.26 291.55 201 292C195.26 292.45 194.31 293.80 194 302C193.69 293.80 192.74 292.45 187 292C192.74 291.55 193.69 290.20 194 282Z" fill="none" stroke="#1a1a18" stroke-width="1.4"/><path d="M214 313C214.22 318.74 214.90 319.69 219 320C214.90 320.31 214.22 321.26 214 327C213.78 321.26 213.10 320.31 209 320C213.10 319.69 213.78 318.74 214 313Z"/><circle cx="208" cy="340" r="1.6"/></g>
   </svg>
   <h1>Stardust</h1>
-  <p class="intro">Web developer working in JavaScript, Python and C++. I build websites, bots and automations, and keep the process easygoing.</p>
+  <p class="intro">Web developer with a background in mechanical design. I work in JavaScript, Python and C++, build websites, bots and automations, and keep the process easygoing.</p>
+
+  </header>
 
   <h2>What I can do for you</h2>
   <ul>
     <li><strong>Websites</strong> Design and build sites for businesses and projects.</li>
     <li><strong>Bots</strong> Custom bots that handle specific tasks for you.</li>
     <li><strong>Workflow automation</strong> n8n workflows that cut out repetitive manual work.</li>
-    <li><strong>Software integrations</strong> Connect your tools and APIs, such as Open Dental or Alpaca, so they work together.</li>
+    <li><strong>Software integrations</strong> Connect your tools and APIs, from healthcare platforms to the Alpaca API, so they work together.</li>
+    <li><strong>Mechanical design and CAD</strong> 3D modeling in SolidWorks and Onshape, plus flow simulation with OpenFOAM and SimScale.</li>
     <li><strong>Maintenance</strong> Updates and fixes after your site goes live.</li>
   </ul>
 
   <h2>Selected work</h2>
+  <div class="works">
   <a class="work" href="https://moonstonehq.com" target="_blank" rel="noopener">
+    <img class="shot" src="moonstone.jpg" onerror="this.remove()" alt="Moonstone home page" width="1000" height="602">
     <h3>Moonstone</h3>
     <p>A market data and research site for Pokémon cards, with price tracking, collection and watchlist tools, and a card scanner.</p>
     <span>moonstonehq.com ↗</span>
   </a>
   <a class="work" href="https://madisonavefamilydentalcare.com" target="_blank" rel="noopener">
+    <img class="shot" src="dental.jpg" onerror="this.remove()" alt="Madison Ave Family Dental Care home page" width="1000" height="582">
     <h3>Madison Ave Family Dental Care</h3>
-    <p>Website for a family dental practice in Perth Amboy, NJ, covering services, the team, new patient questions and contact details. I also developed their booking and appointment systems, prepared their terms of service and privacy notice, and built several smaller tools.</p>
+    <p>Website for a family dental practice in Perth Amboy, NJ, covering services, the team, new patient questions and contact details. I also prepared their terms of service and privacy notice.</p>
     <span>madisonavefamilydentalcare.com ↗</span>
   </a>
 
+  <div class="work">
+    <h3>Booking and appointment system</h3>
+    <p>Booking and appointment handling developed for Madison Ave Family Dental Care, along with several smaller tools.</p>
+  </div>
+  <div class="work">
+    <h3>Healthcare software bots</h3>
+    <p>Bots that work with many mainstream healthcare operating platforms.</p>
+  </div>
+  <div class="work">
+    <h3>Alpaca API bots</h3>
+    <p>Bots that connect to the Alpaca trading API.</p>
+  </div>
+  <div class="work">
+    <h3>n8n workflows</h3>
+    <p>Automated workflows that connect tools and handle repetitive tasks.</p>
+  </div>
   <div class="work">
     <h3>Roblox games</h3>
     <p>12+ games and counting, plus a year as part of a game studio.</p>
   </div>
 
+  </div>
   <p class="more">These are a few highlights from a larger body of work. More to come.</p>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Message me</strong> Email or Discord, with what you have in mind.</li>
+    <li><strong>Agree on scope</strong> We settle what gets built before I start.</li>
+    <li><strong>I build it</strong> I put the site, bot or workflow together.</li>
+    <li><strong>You review</strong> You check it over and ask for changes.</li>
+  </ol>
 
   <h2>Contact</h2>
   <p class="contact">Have a project in mind? Email <a href="mailto:st4rdustdev@gmail.com" style="color:inherit">st4rdustdev@gmail.com</a> or message me on Discord: <strong>wspkz</strong></p>
 </main>
+<script>
+(function(){
+  var main=document.querySelector('main'), layer;
+  function draw(){
+    if(layer) layer.remove();
+    var src={"orbit": "<path d=\"M50 4C51.3 41.7 55.0 47.9 78 50C55.0 52.1 51.3 58.3 50 96C48.7 58.3 45.0 52.1 22 50C45.0 47.9 48.7 41.7 50 4Z\"/><ellipse cx=\"50\" cy=\"50\" rx=\"46\" ry=\"12\" transform=\"rotate(-22 50 50)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"88\" cy=\"16\" r=\"3\"/>", "twin": "<path d=\"M36 2C37.3 34.8 41.0 40.2 64 42C41.0 43.8 37.3 49.2 36 82C34.7 49.2 31.0 43.8 8 42C31.0 40.2 34.7 34.8 36 2Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M36 25C36.5 38.9 38.2 41.2 48 42C38.2 42.8 36.5 45.1 36 59C35.5 45.1 33.8 42.8 24 42C33.8 41.2 35.5 38.9 36 25Z\"/><path d=\"M78 52C78.7 70.0 80.9 73.0 94 74C80.9 75.0 78.7 78.0 78 96C77.3 78.0 75.1 75.0 62 74C75.1 73.0 77.3 70.0 78 52Z\"/><circle cx=\"74\" cy=\"22\" r=\"3\"/>", "ring": "<path d=\"M50 6C51.4 42.1 55.8 48.0 82 50C55.8 52.0 51.4 57.9 50 94C48.6 57.9 44.2 52.0 18 50C44.2 48.0 48.6 42.1 50 6Z\"/><circle cx=\"50\" cy=\"50\" r=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M12 70C12.4 79.8 13.6 81.5 21 82C13.6 82.5 12.4 84.2 12 94C11.6 84.2 10.4 82.5 3 82C10.4 81.5 11.6 79.8 12 70Z\"/><path d=\"M88 8C88.3 16.2 89.3 17.6 95 18C89.3 18.4 88.3 19.8 88 28C87.7 19.8 86.7 18.4 81 18C86.7 17.6 87.7 16.2 88 8Z\"/>"};
+    var names=Object.keys(src), m=main.getBoundingClientRect(), W=document.documentElement.clientWidth, H=main.offsetHeight;
+    /* boxes the stars must stay clear of: every line of text, the header bars and the hero cluster */
+    var busy=[], walk=document.createTreeWalker(main,NodeFilter.SHOW_TEXT), n, r=document.createRange();
+    while((n=walk.nextNode())){ if(!n.textContent.trim()||n.parentNode.closest('script,.ticker')) continue; r.selectNodeContents(n); busy.push.apply(busy,r.getClientRects()); }
+    main.querySelectorAll('li').forEach(function(e){var b=e.getBoundingClientRect();busy.push({left:b.left,right:b.left+90,top:b.top,bottom:b.top+40,width:90,height:40})});
+    main.querySelectorAll('h2,.ticker,.stars,.shot').forEach(function(e){busy.push(e.getBoundingClientRect())});
+    layer=document.createElement('div'); layer.setAttribute('aria-hidden','true'); layer.className='flow'; main.appendChild(layer);
+    var seed=7; function rnd(){seed=(seed*16807)%2147483647; return seed/2147483647}
+    var lo=Math.max(-m.left+4,-90), hi=Math.min(W-m.left-4,m.width+90);
+    for(var y=60,i=0;y<H-30;y+=62,i++){
+      var size=[64,26,44,18,82,32][i%6], wave=0.5+0.5*Math.sin(i*1.15), done=false;
+      for(var t=0;t<60&&!done;t++){
+        var s=t<40?size:size*0.55;
+        var x=lo+(hi-lo-s)*Math.min(1,Math.max(0,wave+(rnd()-.5)*(0.15+t/40)));
+        var yy=y+(rnd()-.5)*50;
+        var a={l:m.left+x-6,r:m.left+x+s+6,t:m.top+yy-6,b:m.top+yy+s+6};
+        if(busy.some(function(b){return a.l<b.right&&a.r>b.left&&a.t<b.bottom&&a.b>b.top})) continue;
+        var d=document.createElement('div');
+        d.style.cssText='left:'+x+'px;top:'+yy+'px;width:'+s+'px;height:'+s+'px;transform:rotate('+((rnd()-.5)*30)+'deg)';
+        d.innerHTML='<svg viewBox="0 0 100 100">'+src[names[i%names.length]]+'</svg>';
+        layer.appendChild(d); busy.push({left:a.l,right:a.r,top:a.t,bottom:a.b}); done=true;
+      }
+    }
+  }
+  document.fonts.ready.then(draw);
+  var id; addEventListener('resize',function(){clearTimeout(id); id=setTimeout(draw,200)});
+})();
+addEventListener('load',function(){dispatchEvent(new Event('resize'))});
+</script>
 </body>
 </html>
