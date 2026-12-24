@@ -24,6 +24,8 @@ a.work:hover h3,a.work:focus-visible h3{text-decoration:underline;text-underline
 .stars{position:absolute;right:-12px;top:36px;width:200px;fill:#1a1a18;pointer-events:none}
 .intro{max-width:30rem!important}
 @media (max-width:620px){.stars{width:130px;right:-6px;top:16px}main{padding-top:150px!important}}
+.stars{overflow:visible}
+@media (max-width:620px){.stars .tail{display:none}}
 ul{list-style:none}
 li{padding:14px 0;border-bottom:1px solid #d9d9d3;color:#4a4a45}
 li strong{display:block;color:#1a1a18}
@@ -44,6 +46,10 @@ li strong{display:block;color:#1a1a18}
     <path d="M207 16C207.45 29.12 208.8 31.28 217 32C208.8 32.72 207.45 34.88 207 48C206.55 34.88 205.2 32.72 197 32C205.2 31.28 206.55 29.12 207 16Z"/>
     <path d="M58 146C58.36 155.84 59.44 157.46 66 158C59.44 158.54 58.36 160.16 58 170C57.64 160.16 56.56 158.54 50 158C56.56 157.46 57.64 155.84 58 146Z"/>
     <circle cx="80" cy="18" r="2.5"/><circle cx="226" cy="100" r="2"/><circle cx="24" cy="122" r="3"/>
+    <path d="M178 191C178.59 206.58 180.34 209.15 191 210C180.34 210.85 178.59 213.42 178 229C177.41 213.42 175.66 210.85 165 210C175.66 209.15 177.41 206.58 178 191Z"/>
+    <circle cx="150" cy="222" r="2.2"/>
+    <g class="tail"><path d="M206 233C206.41 243.66 207.62 245.41 215 246C207.62 246.59 206.41 248.34 206 259C205.59 248.34 204.38 246.59 197 246C204.38 245.41 205.59 243.66 206 233Z"/><circle cx="184" cy="266" r="2"/>
+    <path d="M194 282C194.31 290.20 195.26 291.55 201 292C195.26 292.45 194.31 293.80 194 302C193.69 293.80 192.74 292.45 187 292C192.74 291.55 193.69 290.20 194 282Z" fill="none" stroke="#1a1a18" stroke-width="1.4"/><path d="M214 313C214.22 318.74 214.90 319.69 219 320C214.90 320.31 214.22 321.26 214 327C213.78 321.26 213.10 320.31 209 320C213.10 319.69 213.78 318.74 214 313Z"/><circle cx="208" cy="340" r="1.6"/></g>
   </svg>
   <h1>Stardust</h1>
   <p class="intro">Web developer working in JavaScript, Python and C++. I build websites, bots and automations, and keep the process easygoing.</p>
