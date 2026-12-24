@@ -68,6 +68,14 @@ a.work:hover p{color:#ebe8e0}
 .contact{border:2px solid #111;background:#f6f4ee;padding:20px;margin-top:0!important}
 .contact a{color:#111!important}
 @media (max-width:620px){ul{grid-template-columns:1fr}.hero{padding-top:150px}.stars{width:130px!important}h1{margin-top:12px}main{padding-top:16px!important}}
+.ticker>div{display:inline-flex;white-space:pre;animation:tick 40s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker>div{animation:none}}
+.flow svg{animation:tw 2.5s ease-in-out infinite}
+.flow div:nth-child(3n) svg{animation-duration:5s;animation-delay:-1.7s}
+.flow div:nth-child(3n+1) svg{animation-delay:-.9s}
+@keyframes tw{50%{opacity:.3;transform:scale(.72)}}
+@media (prefers-reduced-motion:reduce){.flow svg{animation:none}.orbiter{display:none}}
 @media (min-width:1000px){
 main{max-width:1180px!important}
 .hero{min-height:440px;padding:36px 40px 32px}
@@ -99,6 +107,7 @@ ul{grid-template-columns:repeat(3,1fr)}
     <circle cx="205" cy="162" r="17" fill="none" stroke="#1a1a18" stroke-width="1.2"/>
     <path d="M207 16C207.45 29.12 208.8 31.28 217 32C208.8 32.72 207.45 34.88 207 48C206.55 34.88 205.2 32.72 197 32C205.2 31.28 206.55 29.12 207 16Z"/>
     <path d="M58 146C58.36 155.84 59.44 157.46 66 158C59.44 158.54 58.36 160.16 58 170C57.64 160.16 56.56 158.54 50 158C56.56 157.46 57.64 155.84 58 146Z"/>
+    <g class="orbiter" transform="rotate(-20 125 95)"><circle r="4.5"><animateMotion dur="5s" repeatCount="indefinite" path="M211 95A86 24 0 1 1 39 95A86 24 0 1 1 211 95"/></circle></g>
     <circle cx="80" cy="18" r="2.5"/><circle cx="226" cy="100" r="2"/><circle cx="24" cy="122" r="3"/>
     <path d="M178 191C178.59 206.58 180.34 209.15 191 210C180.34 210.85 178.59 213.42 178 229C177.41 213.42 175.66 210.85 165 210C175.66 209.15 177.41 206.58 178 191Z"/>
     <circle cx="150" cy="222" r="2.2"/>
@@ -203,6 +212,7 @@ ul{grid-template-columns:repeat(3,1fr)}
   document.fonts.ready.then(draw);
   var id; addEventListener('resize',function(){clearTimeout(id); id=setTimeout(draw,200)});
 })();
+(function(){var t=document.querySelector('.ticker'),x=t.textContent.trim()+' ';t.innerHTML='<div><span></span><span></span></div>';t.querySelectorAll('span').forEach(function(e){e.textContent=x})})();
 addEventListener('load',function(){dispatchEvent(new Event('resize'))});
 </script>
 </body>
