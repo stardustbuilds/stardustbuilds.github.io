@@ -12,7 +12,7 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#fafaf8;color:#1a1a18;font:400 17px/1.6 'Libre Franklin',Arial,sans-serif;padding:0 24px}
-main{max-width:720px;margin:0 auto;padding:96px 0 64px}
+main{position:relative;max-width:720px;margin:0 auto;padding:96px 0 64px}
 h1{font-size:2.25rem;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .intro{max-width:34rem;margin-top:12px;color:#4a4a45}
 h2{font-size:1rem;font-weight:600;margin-top:72px;padding-bottom:12px;border-bottom:1px solid #1a1a18}
@@ -21,6 +21,9 @@ h3{font-size:1.25rem;font-weight:600}
 .work p{color:#4a4a45;margin:6px 0 10px}
 .work span{font-size:.95rem;text-decoration:underline;text-underline-offset:4px}
 a.work:hover h3,a.work:focus-visible h3{text-decoration:underline;text-underline-offset:4px}
+.stars{position:absolute;right:-12px;top:36px;width:200px;fill:#1a1a18;pointer-events:none}
+.intro{max-width:30rem!important}
+@media (max-width:620px){.stars{width:130px;right:-6px;top:16px}main{padding-top:150px!important}}
 ul{list-style:none}
 li{padding:14px 0;border-bottom:1px solid #d9d9d3;color:#4a4a45}
 li strong{display:block;color:#1a1a18}
@@ -30,6 +33,18 @@ li strong{display:block;color:#1a1a18}
 </head>
 <body>
 <main>
+  <svg class="stars" viewBox="0 0 240 200" aria-hidden="true">
+    <path d="M125 3C127.79 78.44 136.16 90.86 187 95C136.16 99.14 127.79 111.56 125 187C122.21 111.56 113.84 99.14 63 95C113.84 90.86 122.21 78.44 125 3Z"/>
+    <path d="M125 61C126.53 88.88 131.12 93.47 159 95C131.12 96.53 126.53 101.12 125 129C123.47 101.12 118.88 96.53 91 95C118.88 93.47 123.47 88.88 125 61Z" transform="rotate(45 125 95)"/>
+    <ellipse cx="125" cy="95" rx="86" ry="24" transform="rotate(-20 125 95)" fill="none" stroke="#1a1a18" stroke-width="1.6"/>
+    <path d="M42 14C43.35 45.16 47.4 50.29 72 52C47.4 53.71 43.35 58.84 42 90C40.65 58.84 36.6 53.71 12 52C36.6 50.29 40.65 45.16 42 14Z" fill="none" stroke="#1a1a18" stroke-width="2"/>
+    <path d="M42 35C42.585 48.94 44.34 51.235 55 52C44.34 52.765 42.585 55.06 42 69C41.415 55.06 39.66 52.765 29 52C39.66 51.235 41.415 48.94 42 35Z"/>
+    <path d="M205 132C205.99 156.6 208.96 160.65 227 162C208.96 163.35 205.99 167.4 205 192C204.01 167.4 201.04 163.35 183 162C201.04 160.65 204.01 156.6 205 132Z"/>
+    <circle cx="205" cy="162" r="17" fill="none" stroke="#1a1a18" stroke-width="1.2"/>
+    <path d="M207 16C207.45 29.12 208.8 31.28 217 32C208.8 32.72 207.45 34.88 207 48C206.55 34.88 205.2 32.72 197 32C205.2 31.28 206.55 29.12 207 16Z"/>
+    <path d="M58 146C58.36 155.84 59.44 157.46 66 158C59.44 158.54 58.36 160.16 58 170C57.64 160.16 56.56 158.54 50 158C56.56 157.46 57.64 155.84 58 146Z"/>
+    <circle cx="80" cy="18" r="2.5"/><circle cx="226" cy="100" r="2"/><circle cx="24" cy="122" r="3"/>
+  </svg>
   <h1>Stardust</h1>
   <p class="intro">Web developer working in JavaScript, Python and C++. I build websites, bots and automations, and keep the process easygoing.</p>
 
@@ -54,10 +69,12 @@ li strong{display:block;color:#1a1a18}
     <span>madisonavefamilydentalcare.com ↗</span>
   </a>
 
-  <p class="more">These are a few highlights from a larger body of work. More to come.</p>
+  <div class="work">
+    <h3>Roblox games</h3>
+    <p>12+ games and counting, plus a year as part of a game studio.</p>
+  </div>
 
-  <h2>Also</h2>
-  <p class="contact">I make Roblox games, with 12+ and counting, and spent a year as part of a game studio.</p>
+  <p class="more">These are a few highlights from a larger body of work. More to come.</p>
 
   <h2>Contact</h2>
   <p class="contact">Have a project in mind? Email <a href="mailto:st4rdustdev@gmail.com" style="color:inherit">st4rdustdev@gmail.com</a> or message me on Discord: <strong>wspkz</strong></p>
