@@ -71,11 +71,14 @@ a.work:hover p{color:#ebe8e0}
 .ticker>div{display:inline-flex;white-space:pre;animation:tick 40s linear infinite}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker>div{animation:none}}
-.flow svg{animation:tw 2.5s ease-in-out infinite}
-.flow div:nth-child(3n) svg{animation-duration:5s;animation-delay:-1.7s}
-.flow div:nth-child(3n+1) svg{animation-delay:-.9s}
-@keyframes tw{50%{opacity:.3;transform:scale(.72)}}
-@media (prefers-reduced-motion:reduce){.flow svg{animation:none}.orbiter{display:none}}
+.flow div.spin svg{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shoot{position:fixed;left:0;top:0;width:180px;height:2px;z-index:-1;opacity:0;pointer-events:none;background:linear-gradient(90deg,transparent,#111);animation:shoot 10s linear infinite}
+.shoot::after{content:"\2726";position:absolute;right:-7px;top:-8px;font:16px/18px sans-serif;color:#111}
+@keyframes shoot{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(22deg)}1%,17%{opacity:.85}19%,100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(22deg) translateX(130vmax)}}
+@media (prefers-reduced-motion:reduce){.flow svg{animation:none!important}.orbiter,.shoot{display:none}}
+.hero,li,div.work,a.work:not(:hover),.contact{background:rgba(246,244,238,.84)!important}
+.shoot{filter:drop-shadow(0 0 5px rgba(17,17,17,.75))}
 @media (min-width:1000px){
 main{max-width:1180px!important}
 .hero{min-height:440px;padding:36px 40px 32px}
@@ -91,6 +94,9 @@ ul{grid-template-columns:repeat(3,1fr)}
 </style>
 </head>
 <body>
+<div class="shoot" aria-hidden="true" style="--x:-12vw;--y:8vh;animation-delay:1s"></div>
+<div class="shoot" aria-hidden="true" style="--x:30vw;--y:-6vh;animation-delay:4.5s"></div>
+<div class="shoot" aria-hidden="true" style="--x:-8vw;--y:52vh;animation-delay:7.5s"></div>
 <main>
   <div class="ticker" aria-hidden="true">Stardust ✦ Web ✦ Bots ✦ Automation ✦ CAD ✦ Stardust ✦ Web ✦ Bots ✦ Automation ✦ CAD ✦ Stardust ✦ Web ✦ Bots ✦ Automation ✦ CAD ✦ Stardust ✦ Web ✦ Bots ✦ Automation ✦ CAD ✦ </div>
   <header class="hero">
@@ -205,6 +211,7 @@ ul{grid-template-columns:repeat(3,1fr)}
         var d=document.createElement('div');
         d.style.cssText='left:'+x+'px;top:'+yy+'px;width:'+s+'px;height:'+s+'px;transform:rotate('+((rnd()-.5)*30)+'deg)';
         d.innerHTML='<svg viewBox="0 0 100 100">'+src[names[i%names.length]]+'</svg>';
+        if(i%6===1||i%6===3) d.className='spin';
         layer.appendChild(d); busy.push({left:a.l,right:a.r,top:a.t,bottom:a.b}); done=true;
       }
     }
